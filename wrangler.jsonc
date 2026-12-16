@@ -1,0 +1,29 @@
+{
+  // Cloudflare Worker settings. You normally don't need to change anything here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "garmin-connector",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // nodejs_compat: needed by the MCP SDK.
+  // global_fetch_strictly_public: required by the OAuth library for Client ID Metadata Documents.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+
+  // Serve only the one stable https://garmin-connector.<your-subdomain>.workers.dev address.
+  "workers_dev": true,
+  "preview_urls": false,
+
+  // One KV store. Wrangler creates it for you on the first `wrangler deploy`
+  // (no id needed). It holds sign-in records (as hashes) and the 24-hour Garmin token.
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+
+  "vars": {
+    // "global" for personal.connectapi.garmin.com (everyone outside mainland China).
+    "GARMIN_REGION": "global"
+  },
+
+  "observability": { "enabled": true }
+
+  // Secrets (set with `npx wrangler secret put NAME`, never written in this file):
+  //   GARMIN_API_KEY   your Garmin Personal API key
+  //   OWNER_PASSWORD   a long password only you know; asked once when you connect Claude
+}
