@@ -17,7 +17,11 @@ export async function handleAuthorize(request: Request, env: AuthEnv): Promise<R
   const oauth = env.OAUTH_PROVIDER;
   try {
     if (!env.OWNER_PASSWORD || env.OWNER_PASSWORD.length < 12) {
-      return page('Not set up yet', '<p>Set a password of at least 12 characters first: <code>npx wrangler secret put OWNER_PASSWORD</code></p>', 503);
+      return page('Not set up yet', '<p>This connector needs an owner password of at least 12 characters before Claude can connect.</p>' +
+          '<p>In the Cloudflare dashboard, open this Worker, then <b>Settings &gt; Variables and Secrets &gt; Add</b>. ' +
+          'Name it <code>OWNER_PASSWORD</code>, choose type <b>Secret</b>, save, and deploy again if asked. ' +
+          'Or run <code>npx wrangler secret put OWNER_PASSWORD</code>.</p>' +
+          '<p>Set it as a runtime secret, not a build variable. Then reload this page.</p>', 503);
     }
 
     if (request.method === 'GET') {

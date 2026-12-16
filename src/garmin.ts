@@ -79,7 +79,7 @@ export class GarminClient {
       }
     }
     if (!this.env.GARMIN_API_KEY) {
-      throw new GarminError('The GARMIN_API_KEY secret is not set on this Worker. Run: npx wrangler secret put GARMIN_API_KEY');
+      throw new GarminError('The GARMIN_API_KEY secret is not set on this Worker. Add it in the Cloudflare dashboard (Worker > Settings > Variables and Secrets, type Secret) or run: npx wrangler secret put GARMIN_API_KEY');
     }
     const res = await reach(new URL(TOKEN_PATH, this.baseUrl), {
       method: 'POST',
@@ -89,7 +89,7 @@ export class GarminClient {
     if (!res.ok) {
       throw new GarminError(
         res.status === 401 || res.status === 403
-          ? 'Garmin refused the API key. It may have expired or been deleted. Create a new key in Garmin Connect and set it again with: npx wrangler secret put GARMIN_API_KEY'
+          ? 'Garmin refused the API key. It may have expired or been deleted. Create a new key in Garmin Connect and set GARMIN_API_KEY again (Cloudflare dashboard: Worker > Settings > Variables and Secrets, or npx wrangler secret put GARMIN_API_KEY).'
           : `Garmin's token service answered ${res.status}.`,
         res.status,
       );
